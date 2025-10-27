@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Site with Comment Section</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    header {
+      background: #0A192F;
+      color: white;
+      padding: 15px 30px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #0A192F;
+    }
+    p {
+      line-height: 1.6;
+      color: #444;
+    }
+    .comment-box {
+      margin-top: 40px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+    }
+    button {
+      background: #007BFF;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .comment {
+      background: #f3f3f3;
+      padding: 10px 15px;
+      margin: 10px 0;
+      border-radius: 6px;
+    }
+    .comment strong {
+      color: #007BFF;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📝 Blog Site with Comment Section</h1>
+  </header>
+
+  <div class="container">
+    <h2>How to Build a Blog Site Using HTML</h2>
+    <p>
+      Creating a blog website is one of the best ways to learn web development.
+      You can use simple HTML, CSS, and JavaScript to make a static blog layout.
+      If you want to store comments permanently, you can later connect it with a backend like Node.js or Java Servlet.
+    </p>
+
+    <div class="comment-box">
+      <h3>💬 Leave a Comment</h3>
+      <input type="text" id="name" placeholder="Your Name" required>
+      <textarea id="comment" rows="4" placeholder="Write your comment..." required></textarea>
+      <button onclick="postComment()">Post Comment</button>
+    </div>
+
+    <div id="commentSection">
+      <h3>🗨️ Comments</h3>
+      <!-- Comments will appear here dynamically -->
+    </div>
+  </div>
+
+  <script>
+    function postComment() {
+      const name = document.getElementById("name").value.trim();
+      const comment = document.getElementById("comment").value.trim();
+      if (name === "" || comment === "") {
+        alert("Please enter your name and comment!");
+        return;
+      }
+
+      const commentBox = document.createElement("div");
+      commentBox.className = "comment";
+      commentBox.innerHTML = `<strong>${name}</strong><p>${comment}</p>`;
+
+      document.getElementById("commentSection").appendChild(commentBox);
+      document.getElementById("name").value = "";
+      document.getElementById("comment").value = "";
+    }
+  </script>
+
+</body>
+</html>
